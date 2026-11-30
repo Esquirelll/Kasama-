@@ -28,13 +28,13 @@ export function AboutSection() {
             />
           </div>
         </Reveal>
-        <Reveal delay={0.1} className="lg:col-span-6 lg:col-start-7">
+        <Reveal delay={0.1} className="lg:col-span-6 lg:col-start-7 lg:pl-4">
           <Eyebrow>{SITE.about.eyebrow}</Eyebrow>
-          <SectionHeading id="about-title" variant="italic" className="mt-5">{SITE.about.title}</SectionHeading>
-          <p className="mt-6 max-w-xl text-lg text-white/85">
+          <SectionHeading id="about-title" variant="italicLong" className="mt-6">{SITE.about.title}</SectionHeading>
+          <p className="mt-8 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg sm:leading-[1.75]">
             {SITE.about.blurb}
           </p>
-          <ul className="mt-10 space-y-7">
+          <ul className="mt-12 space-y-8 border-t border-white/15 pt-10">
             {features.map(({ label, Icon, text }) => (
               <li key={label} className="flex items-start gap-5">
                 <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full border border-white/25">
