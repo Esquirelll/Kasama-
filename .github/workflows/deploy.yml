@@ -1,0 +1,64 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deploy at a time; let a running deploy finish instead of cancelling it half way.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/configure-pages@v6
+
+      - run: npm ci
+
+      # The site lives at https://<you>.github.io/<repo-name>/, so the build needs that base path.
+      # A repo named <you>.github.io is served from the root, so it gets "/" instead.
+      - name: Build
+        run: |
+          REPO="${GITHUB_REPOSITORY#*/}"
+          case "$REPO" in
+            *.github.io) export VITE_BASE="/" ;;
+            *)           export VITE_BASE="/${REPO}/" ;;
+          esac
+          echo "Building with VITE_BASE=$VITE_BASE"
+          npm run build
+
+      # GitHub Pages has no server routing: a copy of index.html as 404.html lets links
+      # like /<repo>/home?country=laos open directly. .nojekyll stops Pages from processing files.
+      - name: Prepare Pages files
+        run: |
+          cp dist/index.html dist/404.html
+          touch dist/.nojekyll
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
