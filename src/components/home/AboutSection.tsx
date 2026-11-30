@@ -30,8 +30,11 @@ export function AboutSection() {
         </Reveal>
         <Reveal delay={0.1} className="lg:col-span-6 lg:col-start-7 lg:pl-4">
           <Eyebrow>{SITE.about.eyebrow}</Eyebrow>
-          <SectionHeading id="about-title" variant="italicLong" className="mt-6">{SITE.about.title}</SectionHeading>
-          <p className="mt-8 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg sm:leading-[1.75]">
+          <SectionHeading id="about-title" variant="italic" className="mt-5">{SITE.about.title}</SectionHeading>
+          <p className="mt-8 max-w-xl font-body text-xl font-semibold leading-snug text-white sm:text-2xl [text-wrap:balance]">
+            {SITE.about.tagline}
+          </p>
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg sm:leading-[1.75]">
             {SITE.about.blurb}
           </p>
           <ul className="mt-12 space-y-8 border-t border-white/15 pt-10">

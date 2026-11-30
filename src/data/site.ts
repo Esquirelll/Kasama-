@@ -18,7 +18,8 @@ export const SITE = {
   },
   about: {
     eyebrow: 'Who we are',
-    title: 'Your kasama in travel—from airport prep to arrival.',
+    title: 'About us',
+    tagline: 'Your kasama in travel—from airport prep to arrival.',
     blurb: 'We help first-time Filipino travelers explore Southeast Asia with confidence, combining clear country guides with real human support before and during your trip.',
     features: [
       { key: 'prep', label: 'Offload-Proof Prep', text: 'Live mock immigration sessions and document checks before you fly.' },
@@ -71,7 +72,7 @@ export interface SitePage { id: string; title: string; text: string; target?: st
 export const SITE_PAGES: SitePage[] = [
   { id: 'home', title: SITE.nav.home, text: `${SITE.hero.tagline}. ${SITE.hero.blurb}`, target: 'top' },
   { id: 'map', title: SITE.map.title, text: SITE.map.blurb, target: 'destinations' },
-  { id: 'about', title: SITE.about.title, text: SITE.about.blurb, target: 'about' },
+  { id: 'about', title: SITE.about.title, text: `${SITE.about.tagline} ${SITE.about.blurb}`, target: 'about' },
   ...SITE.about.features.map((f) => ({ id: f.key, title: f.label, text: f.text, target: 'about' })),
   { id: 'membership', title: SITE.membership.title, text: `${SITE.membership.blurb} ${SITE.membership.badge}`, target: 'membership' },
   { id: 'plans', title: SITE.membership.plans.bundle.title, text: `${SITE.membership.plans.bundle.price} ${SITE.membership.plans.bundle.per}. ${SITE.membership.plans.bundle.note}`, target: 'plans' },
